@@ -14,7 +14,9 @@ from sqlalchemy import select
 from app.db.database import get_db
 from app.db.models import User
 
-SECRET_KEY = os.getenv("SECRET_KEY", "changeme")
+SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
+if SECRET_KEY in ("", "changeme"):
+    raise RuntimeError("SECRET_KEY environment variable must be set to a random value")
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "480"))
 
